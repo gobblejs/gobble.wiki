@@ -3,7 +3,8 @@
 You might see an error like this:
 
 ```
-Wrong function length - did you mean to use tree.map() instead of tree.transform()?
+Wrong function length - did you mean to use tree.map()
+instead of tree.transform()?
 ```
 
 When you call `node.transform(transformer, options)`, the `transformer` function gets called with four arguments - `inputDir`, `outputDir`, `options` and `done`, the latter being a function that you must call once the transformation is complete. That's because gobble doesn't actually do the transformation, the transformer does - in other words, it reads files from `inputDir` and writes them to `outputDir`. This allows for complex transformations where there isn't necessarily a one-to-one mapping between input and output files.
