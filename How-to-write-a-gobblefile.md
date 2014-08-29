@@ -85,7 +85,9 @@ The heavy lifting is going to be done by [node-sass](https://github.com/sass/nod
 
 ```js
 function compileSass ( inputdir, outputdir, options, callback, errback ) {
-  var sass = require( 'node-sass' ), fs = require( 'fs' ), path = require( 'path' );
+  var sass = require( 'node-sass' ),
+      fs = require( 'fs' ),
+      path = require( 'path' );
 
   sass.render({
     // the input file will be 'src/scss/main.scss'
@@ -94,7 +96,8 @@ function compileSass ( inputdir, outputdir, options, callback, errback ) {
     // when node-sass returns the compiled CSS...
     success: function ( css ) {
       // ...we write it to '{outputdir}/min.css'
-      fs.writeFile( path.join( outputdir, options.dest ), css, function ( err ) {
+      var dest = path.join( outputdir, options.dest );
+      fs.writeFile( dest, css, function ( err ) {
         if ( err ) return errback( err );
         callback();
       });
