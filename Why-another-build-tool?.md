@@ -34,7 +34,7 @@ So what about gobble-sass? [9 lines](https://github.com/gobblejs/gobble-sass/blo
 
 Map plugins are even simpler than transforms, because they simply map an input to an output. Compare the [12 source lines of code](https://github.com/gobblejs/gobble-coffee/blob/master/index.js) of gobble-coffee to gulp-coffee ([44](https://github.com/wearefractal/gulp-coffee/blob/master/index.js)), plumber-coffee ([49](https://github.com/plumberjs/plumber-coffee/blob/master/index.js)), broccoli-coffee ([23](https://github.com/joliss/broccoli-coffee/blob/master/index.js)) or grunt-contrib-coffee ([227!](https://github.com/gruntjs/grunt-contrib-coffee/blob/master/tasks/coffee.js)). (Note: Like broccoli-coffee, gobble-coffee doesn't yet support source maps.)
 
-This isn't some code golf nonsense, it's a crucial and under-discussed point: in just about every other discipline, craftspeople are expected to maintain their own tools. We programmers have, perhaps uniquely, made it almost impossible to do that. It's particularly acute when it comes to build tools, because almost any build definition above a certain level of complexity will involve some level of customisation that's unique to your project.
+This isn't some code golf nonsense, it's a crucial and under-discussed point: **in just about every other discipline, craftspeople are expected to maintain their own tools**. We programmers have, perhaps uniquely, made it almost impossible to do that. It's particularly acute when it comes to build tools, because almost any build definition above a certain level of complexity will involve some level of customisation that's unique to your project.
 
 Don't rely on an ecosystem that may not exist in a few months' time when the software you're using goes out of fashion!
 
