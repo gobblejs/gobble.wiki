@@ -30,7 +30,7 @@ my-project
       |--gobble.mp3
       |--handturkey.png
       |--index.html
-   |--scss  # styles that must be compiled to CSS. main.scss imports other files
+   |--scss  # styles to compile to CSS. main.scss imports other files
       |--animation.scss
       |--layout.scss
       |--main.scss
