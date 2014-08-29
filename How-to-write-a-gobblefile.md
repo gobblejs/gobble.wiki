@@ -2,7 +2,7 @@ To use Gobble, you have to create a build definition file called `gobblefile.js`
 
 Your gobblefile is a recipe for turning your ingredients (source files) into a delicious meal.
 
-For this short document, we'll be referring to [this example project](https://github.com/gobblejs/gobble/tree/master/example). If you like, follow the instructions on that page to clone the example, then delete (or rename) `gobblefile.js` so that you can follow along.
+For this short document, we'll be referring to [this example project](https://github.com/gobblejs/gobble/tree/master/example). Follow the instructions on that page to clone the example, then delete (or rename) `gobblefile.js` - we'll be recreating it in this tutorial.
 
 
 ## Some terminology, before we start
@@ -18,10 +18,10 @@ There are three types of node:
 
 ## Folder structure
 
-Suppose your project looks like this:
+Our example project looks like this:
 
 ```bash
-my-project
+example
 |--node_modules
 |--src
    |--js    # our JavaScript, which uses ES6 syntax and must be transpiled
