@@ -54,7 +54,11 @@ var gobble = require( 'gobble' );
 module.exports = gobble( 'src/root' );
 ```
 
-If you run the `gobble` command in your terminal (you must have [gobble-cli](https://github.com/gobblejs/gobble-cli) installed), the contents of that folder will be served to [localhost:4567](http://localhost:4567). In a browser, you should see some unstyled markup - if you check your browser's console, you'll see that it has tried and failed to load `min.css`. Let's fix that.
+If you run the `gobble` command in your terminal (you must have [gobble-cli](https://github.com/gobblejs/gobble-cli) installed), the contents of that folder will be served to [localhost:4567](http://localhost:4567).
+
+![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/howto-step1.png)
+
+In a browser, you should see some unstyled markup - if you check your browser's console, you'll see that it has tried and failed to load `min.css`. Let's fix that.
 
 
 ## Transforming files
