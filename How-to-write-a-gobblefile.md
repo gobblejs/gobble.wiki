@@ -113,7 +113,11 @@ function compileSass ( inputdir, outputdir, options, callback, errback ) {
 }
 ```
 
-Try running `gobble` now - in your browser, you'll see a directory view with a lone `min.css` file. Any time you change the `.scss` files, the source node will tell the transformer node that it needs to run the `compileSass` function again.
+Try running `gobble` now - in your browser, you'll see a directory view with a lone `min.css` file.
+
+![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/howto-step2.png)
+
+Any time you change the `.scss` files, the source node will tell the transformer node that it needs to run the `compileSass` function again.
 
 
 ## An easier way
@@ -133,6 +137,8 @@ module.exports = gobble( 'src/scss' ).transform( 'sass', {
 ```
 
 It will even offer to install the gobble-sass plugin from npm, if it can't find it locally. Update your gobblefile, run `gobble`, and answer `y` when prompted to install the plugin.
+
+![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/howto-install.gif)
 
 
 ## Merging files
@@ -155,6 +161,8 @@ module.exports = gobble([
 ```
 
 Run `gobble` now (if you're not already running it, that is - Gobble will monitor your gobblefile, and restart the build automatically when it changes). In your browser, you should see the styles being applied.
+
+![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/howto-step3.png)
 
 
 ## Final step - 'map transformations'
