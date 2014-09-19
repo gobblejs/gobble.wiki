@@ -30,7 +30,7 @@ example
       |--gobble.mp3
       |--handturkey.png
       |--index.html
-   |--scss  # styles to compile to CSS. main.scss imports other files
+   |--styles  # styles to compile to CSS. main.scss imports other files
       |--animation.scss
       |--layout.scss
       |--main.scss
@@ -58,12 +58,12 @@ If you run the `gobble` command in your terminal (you must have [gobble-cli](htt
 
 ![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/howto-step1.png)
 
-In a browser, you should see some unstyled markup - if you check your browser's console, you'll see that it has tried and failed to load `min.css`. Let's fix that.
+In a browser, you should see some unstyled markup - if you check your browser's console, you'll see that it has tried and failed to load `main.css`. Let's fix that.
 
 
 ## Transforming files
 
-We need to take the contents of `src/scss` and generate a `min.css` file. We'll do it the long way first, so you can see what's going on, then we'll do it the easy way.
+We need to take the contents of `src/styles` and generate a `main.css` file. We'll do it the long way first, so you can see what's going on, then we'll do it the easy way.
 
 Create a **transformer node** (we're going to get rid of `src/root` for this step - it'll come back in a moment):
 
@@ -71,9 +71,9 @@ Create a **transformer node** (we're going to get rid of `src/root` for this ste
 // gobblefile.js
 var gobble = require( 'gobble' );
 
-module.exports = gobble( 'src/scss' ).transform( compileSass, {
+module.exports = gobble( 'src/styles' ).transform( compileSass, {
   src: 'main.scss',
-  dest: 'min.css'
+  dest: 'main.css'
 });
 
 function compileSass ( inputdir, outputdir, options, callback, errback ) {
@@ -81,9 +81,9 @@ function compileSass ( inputdir, outputdir, options, callback, errback ) {
 }
 ```
 
-Here, we're exporting a transformer node whose *input* is the source node (`src/scss`). Notice that you create dependency graphs by simply chaining nodes together with `.transform()` (and other methods, which you can learn about on the [API reference page](https://github.com/gobblejs/gobble/wiki/API-reference)).
+Here, we're exporting a transformer node whose *input* is the source node (`src/styles`). Notice that you create dependency graphs by simply chaining nodes together with `.transform()` (and other methods, which you can learn about on the [API reference page](https://github.com/gobblejs/gobble/wiki/API-reference)).
 
-We've also got a `compileSass` function. That function's job is to take the contents of `inputdir`, and write the result to `outputdir`, which Gobble creates for us. Once that's done, we call `callback()`. (In this case, `inputdir` is simply `'src/scss'` - for more complex builds, where we're transforming nodes *other* than source nodes, the `inputdir` will be the input node's `outputdir`.)
+We've also got a `compileSass` function. That function's job is to take the contents of `inputdir`, and write the result to `outputdir`, which Gobble creates for us. Once that's done, we call `callback()`. (In this case, `inputdir` is simply `'src/styles'` - for more complex builds, where we're transforming nodes *other* than source nodes, the `inputdir` will be the input node's `outputdir`.)
 
 The heavy lifting is going to be done by [node-sass](https://github.com/sass/node-sass). Install it (`npm install node-sass`), then we can write our `compileSass` function:
 
@@ -94,12 +94,12 @@ function compileSass ( inputdir, outputdir, options, callback, errback ) {
       path = require( 'path' );
 
   sass.render({
-    // the input file will be 'src/scss/main.scss'
+    // the input file will be 'src/styles/main.scss'
     file: path.join( inputdir, options.src ),
 
     // when node-sass returns the compiled CSS...
     success: function ( css ) {
-      // ...we write it to '{outputdir}/min.css'
+      // ...we write it to '{outputdir}/main.css'
       var dest = path.join( outputdir, options.dest );
       fs.writeFile( dest, css, function ( err ) {
         if ( err ) return errback( err );
@@ -113,7 +113,7 @@ function compileSass ( inputdir, outputdir, options, callback, errback ) {
 }
 ```
 
-Try running `gobble` now - in your browser, you'll see a directory view with a lone `min.css` file.
+Try running `gobble` now - in your browser, you'll see a directory view with a lone `main.css` file.
 
 ![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/howto-step2.png)
 
@@ -130,9 +130,9 @@ As long as a plugin adheres to the `gobble-*` naming convention, we don't need t
 // gobblefile.js
 var gobble = require( 'gobble' );
 
-module.exports = gobble( 'src/scss' ).transform( 'sass', {
+module.exports = gobble( 'src/styles' ).transform( 'sass', {
   src: 'main.scss',
-  dest: 'min.css'
+  dest: 'main.css'
 });
 ```
 
@@ -143,7 +143,7 @@ It will even offer to install the gobble-sass plugin from npm, if it can't find 
 
 ## Merging files
 
-Great, so we're compiling SASS to CSS, and serving it live to a browser. But that's not much use by itself. We need to combine the output of the first step (creating a source node from `src/root`) and the second step (generating `min.css`).
+Great, so we're compiling SASS to CSS, and serving it live to a browser. But that's not much use by itself. We need to combine the output of the first step (creating a source node from `src/root`) and the second step (generating `main.css`).
 
 We use the `gobble()` function again, but this time we use an array instead of a string:
 
@@ -153,9 +153,9 @@ var gobble = require( 'gobble' );
 
 module.exports = gobble([
   gobble( 'src/root' ),
-  gobble( 'src/scss' ).transform( 'sass', {
+  gobble( 'src/styles' ).transform( 'sass', {
     src: 'main.scss',
-    dest: 'min.css'
+    dest: 'main.css'
   })
 ]);
 ```
@@ -169,16 +169,16 @@ Run `gobble` now (if you're not already running it, that is - Gobble will monito
 
 The SASS transformation is fairly complex - node-sass has to read your starting file (`main.scss`), find any `@import` directives, follow them, parse those files, see if *they* have any `@import` directives of their own, and do a whole load of transformation and optimisation before it delivers the result.
 
-But a lot of transformations are much simpler - they just take an input file and generate an output file. We call these one-to-one transformations **map transformations**, and they're a special case in Gobble because we can be efficient under the hood about when to call the transformer function.
+But a lot of transformations are much simpler - they just take an input file and generate an output file. We call these one-to-one transformations **file transformations**, and they're a special case in Gobble because we can be efficient under the hood about when to call the transformer function.
 
-Examples of map transformations include compiling templates, minifying source code, and transpiling from one language to another.
+Examples of file transformations include compiling templates, minifying source code, and transpiling from one language to another.
 
 Our `src/js` folder contains some JavaScript that makes the turkey logo interactive. It uses [arrow functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions), which are a really convenient syntax for declaring anonymous functions. A lot of browsers don't support them yet (they're a feature of ES6, the next version of JavaScript), so we need to 'transpile' our code to ES5 before serving it to a browser. There are [a few different transpilers](https://github.com/addyosmani/es6-tools#transpilers); we'll be using [es6-transpiler](https://github.com/termi/es6-transpiler).
 
 Writing a map transformation couldn't be easier:
 
 ```js
-transpiled = gobble( 'src/js' ).map( function ( code, options ) {
+transpiled = gobble( 'src/js' ).transform( function ( code, options ) {
   var result = transpileCodeSomehow( code );
   return result;
 });
@@ -193,11 +193,11 @@ For now, we'll just use the [gobble-es6-transpiler](https://github.com/gobblejs/
 var gobble = require( 'gobble' );
 module.exports = gobble([
   gobble( 'src/root' ),
-  gobble( 'src/scss' ).transform( 'sass', {
+  gobble( 'src/styles' ).transform( 'sass', {
     src: 'main.scss',
-    dest: 'min.css'
+    dest: 'main.css'
   }),
-  gobble( 'src/js' ).map( 'es6-transpiler' )
+  gobble( 'src/js' ).transform( 'es6-transpiler' )
 ]);
 ```
 
