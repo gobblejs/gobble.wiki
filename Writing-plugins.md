@@ -1,5 +1,3 @@
-**This documentation is a work in progress...**
-
 There are two types of Gobble plugin - **directory transformers** and **file transformers**. When you're writing a build definition (a.k.a. a [gobblefile](How to write a gobblefile)), you use both types of plugin the same way - with the `node.transform()` method:
 
 ```js
