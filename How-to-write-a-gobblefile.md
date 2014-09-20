@@ -165,11 +165,11 @@ Run `gobble` now (if you're not already running it, that is - Gobble will monito
 ![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/howto-step3.png)
 
 
-## Final step - 'map transformations'
+## Final step - 'file transformations'
 
 The SASS transformation is fairly complex - node-sass has to read your starting file (`main.scss`), find any `@import` directives, follow them, parse those files, see if *they* have any `@import` directives of their own, and do a whole load of transformation and optimisation before it delivers the result.
 
-But a lot of transformations are much simpler - they just take an input file and generate an output file. We call these one-to-one transformations **file transformations**, and they're a special case in Gobble because we can be efficient under the hood about when to call the transformer function.
+But a lot of transformations are much simpler - they just take an input file and generate an output file. We call these one-to-one transformations **file transformations** (as opposed to **directory transformations**), and they're a special case in Gobble because we can be efficient under the hood about when to call the transformer function.
 
 Examples of file transformations include compiling templates, minifying source code, and transpiling from one language to another.
 
