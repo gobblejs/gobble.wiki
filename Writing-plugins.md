@@ -14,7 +14,7 @@ In both cases, the plugin is simply a function. Gobble distinguishes between dir
 
 ## Directory transformers
 
-Directory transformers are those which take a set of files and produce one or more output files. The [gobble-concat](https://github.com/gobblejs/gobble-concat) is an example - it takes a folder of files and concatenates them into a single output file.
+Directory transformers are those which take a set of files and produce one or more output files. The [gobble-concat](https://github.com/gobblejs/gobble-concat) plugin is one example - it takes a folder of files and concatenates them into a single output file.
 
 The function's signature is as illustrated here:
 
