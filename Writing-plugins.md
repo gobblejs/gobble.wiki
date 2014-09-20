@@ -5,8 +5,8 @@ There are two types of Gobble plugin - **directory transformers** and **file tra
 ```js
 var gobble = require( 'gobble' );
 
-var sourceNode = gobble( 'path/to/files' );
-module.exports = sourceNode.transform( myPlugin, options );
+var sourcenode = gobble( 'path/to/files' );
+module.exports = sourcenode.transform( myplugin, options );
 ```
 
 In both cases, the plugin is simply a function. Gobble distinguishes between directory transformers and file transformers based on how many arguments the function takes.
@@ -19,7 +19,7 @@ Directory transformers are those which take a set of files and produce one or mo
 The function's signature is as illustrated here:
 
 ```js
-function myPlugin ( inputdir, outputdir, options, callback, errback ) {
+function myplugin ( inputdir, outputdir, options, callback, errback ) {
   /*
     - `inputdir` is the path to a directory containing the
       output from the input node (which is `sourceNode`
@@ -46,13 +46,13 @@ function myPlugin ( inputdir, outputdir, options, callback, errback ) {
 The function's name is used by Gobble to name temporary folders, for easier debugging. For that reason it's better to do...
 
 ```js
-function myPlugin (...) {...}
+function myplugin (...) {...}
 ```
 
 ...than...
 
 ```js
-var myPlugin = function (...) {...}
+var myplugin = function (...) {...}
 ```
 
 ...because the latter is an anonymous (rather than named) function.
@@ -65,7 +65,7 @@ var myPlugin = function (...) {...}
 If your plugin transforms files on a one-to-one basis (e.g. compiling templates), rather than transforming a directory on an N-to-N basis, you can use a simpler alternative syntax:
 
 ```js
-function myPlugin ( input, options ) {
+function myplugin ( input, options ) {
   /*
     - `input` is the contents of an individual file
 
@@ -83,7 +83,7 @@ As well as being easier to write, this has performance advantages - Gobble is ab
 Optionally, you can specify default options, which can include `accept` and `ext` properties:
 
 ```js
-myPlugin.defaults = {
+myplugin.defaults = {
   accept: [ '.abc', '.def' ], // can be string or array
   ext: '.xyz'
 };
@@ -99,3 +99,11 @@ if ( gobble.env() === 'production' ) {
     .transform( 'imagemin' );
 }
 ```
+
+## Publishing plugins
+
+If you create a plugin that you think others would benefit from, please publish it to npm!
+
+* The package name should follow the `gobble-myplugin` convention. This allows people to invoke it with `node.transform('myplugin',{...})`
+* Remember to include a README, with installation and basic usage instructions. See [gobble-concat](https://github.com/gobblejs/gobble-concat) for an example README
+* In the `keywords` property of your package.json, include `gobble-plugin`
