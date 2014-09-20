@@ -47,3 +47,23 @@ The opposite of `node.grab()`:
 ```js
 pub = gobble([ images, fonts, otherStuff ]).moveTo( 'public' );
 ```
+
+
+## Serving and building programmatically
+
+Most of the time you'll want to use [gobble-cli](https://github.com/gobblejs/gobble-cli) to serve or build your projects. Occasionally, however, you might need to do so from within node.js.
+
+### task = node.serve( options )
+
+The `task` object is an EventEmitter, which emits `info`, `warning` and `error` events. It has three additional methods:
+
+* `task.pause()` stops serving the node
+* `task.resume(node)` starts serving a new node
+* `task.close()` shuts everything down
+
+(The `pause()` and `resume()` methods are used by gobble-cli to restart builds when the gobblefile changes.)
+
+The `options` object is not required. It can have the following properties:
+
+* `port` - defaults to 4567
+* `gobbledir` - where to write temporary files. Defaults to `process.env.GOBBLE_TMP_DIR` or `.gobble`.
