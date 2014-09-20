@@ -42,3 +42,5 @@ function myPlugin ( inputdir, outputdir, options, callback, errback ) {
   */
 }
 ```
+
+*Note: this API is not yet set in stone. In particular, there's an [open question as to whether it makes sense to have both `callback` and `errback`](https://github.com/gobblejs/gobble/issues/5)*
