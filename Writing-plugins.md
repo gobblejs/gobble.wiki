@@ -66,7 +66,14 @@ If your plugin transforms files on a one-to-one basis (e.g. compiling templates)
 
 ```js
 function myPlugin ( input, options ) {
-  // code goes here
+  /*
+    - `input` is the contents of an individual file
+
+    - `options` is shallow-cloned from the user-supplied
+      options (plus the defaults, if specified. User
+      options override defaults)
+  */
+
   return output;
 }
 ```
