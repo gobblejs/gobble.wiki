@@ -67,3 +67,18 @@ The `options` object is not required. It can have the following properties:
 
 * `port` - defaults to 4567
 * `gobbledir` - where to write temporary files. Defaults to `process.env.GOBBLE_TMP_DIR` or `.gobble`.
+
+### task = node.build( options )
+
+The `task` object is an EventEmitter, just like `node.serve()` except that it will emit a `complete` event. It has two additional methods:
+
+* `task.then(callback)` - the callback is called once the build is complete
+* `task.catch(errback)` - the errback is called if something goes wrong
+
+In other words, it's a Promise as well as an EventEmitter.
+
+This time, `options` must be included:
+
+* `dest` - required. Where to write the files to
+* `gobbledir` - optional. As above
+* `force` - optional, defaults to `false`. Whether to empty `dest` before proceeding. If `force` is `false`, and `dest` exists and is non-empty, the build will abort.
