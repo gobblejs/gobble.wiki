@@ -16,7 +16,7 @@ In both cases, the plugin is simply a function. Gobble distinguishes between dir
 
 Directory transformers are those which take a set of files and produce one or more output files. The [gobble-concat](https://github.com/gobblejs/gobble-concat) is an example - it takes a folder of files and concatenates them into a single output file.
 
-The function must take five arguments:
+The function's signature is as illustrated here:
 
 ```js
 function myPlugin ( inputdir, outputdir, options, callback, errback ) {
@@ -43,4 +43,52 @@ function myPlugin ( inputdir, outputdir, options, callback, errback ) {
 }
 ```
 
+The function's name is used by Gobble to name temporary folders, for easier debugging. For that reason it's better to do...
+
+```js
+function myPlugin (...) {...}
+```
+
+...than...
+
+```js
+var myPlugin = function (...) {...}
+```
+
+...because the latter is an anonymous (rather than named) function.
+
 *Note: this API is not yet set in stone. In particular, there's an [open question as to whether it makes sense to have both `callback` and `errback`](https://github.com/gobblejs/gobble/issues/5)*
+
+
+## File transformers
+
+If your plugin transforms files on a one-to-one basis (e.g. compiling templates), rather than transforming a directory on an N-to-N basis, you can use a simpler alternative syntax:
+
+```js
+function myPlugin ( input, options ) {
+  // code goes here
+  return output;
+}
+```
+
+As well as being easier to write, this has performance advantages - Gobble is able to cache the result of successful transformations and only re-run them for the individual files that have changed.
+
+Optionally, you can specify default options, which can include `accept` and `ext` properties:
+
+```js
+myPlugin.defaults = {
+  accept: [ '.abc', '.def' ], // can be string or array
+  ext: '.xyz'
+};
+```
+
+In this example, the transformation would be applied to `foo.abc` and `bar.def`, which would become `foo.xyz` and `bar.xyz` respectively. Other files, such as `baz.ghi`, would be passed through un-transformed. This is useful for doing this sort of thing:
+
+```js
+if ( gobble.env() === 'production' ) {
+  node = node
+    .transform( 'uglifyjs' )
+    .transform( 'htmlmin'  )
+    .transform( 'imagemin' );
+}
+```
