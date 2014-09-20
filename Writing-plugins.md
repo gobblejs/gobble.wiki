@@ -5,8 +5,8 @@ There are two types of Gobble plugin - **directory transformers** and **file tra
 ```js
 var gobble = require( 'gobble' );
 
-module.exports = gobble( 'path/to/files' )
-  .transform( myPlugin, options );
+var sourceNode = gobble( 'path/to/files' );
+module.exports = sourceNode.transform( myPlugin, options );
 ```
 
 In both cases, the plugin is simply a function. Gobble distinguishes between directory transformers and file transformers based on how many arguments the function takes.
@@ -21,8 +21,24 @@ The function must take five arguments:
 ```js
 function myPlugin ( inputdir, outputdir, options, callback, errback ) {
   /*
-    inputdir is a folder containing files generated
-    by the input node
+    - `inputdir` is the path to a directory containing the
+      output from the input node (which is `sourceNode`
+      in this example)
+
+    - `outputdir` is the path to a directory that this plugin
+      must write files to (i.e. the `inputdir` for any
+      subsequent transformation)
+
+    - `options` is an object. it is shallow-cloned from the
+      user-supplied options object (if none is supplied, it
+      will be created as `{}`), so you can modify it safely
+
+    - `callback` must be called once the files have been
+      written
+   
+    - `errback` must be called, preferably with an error
+      object or a string describing the error, if something
+      goes wrong. This will abort the build.
   */
 }
 ```
