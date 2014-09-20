@@ -28,3 +28,22 @@ Filters out any files that don't match `patterns`. `patterns` can be a [minimatc
 ### node.exclude( patterns )
 
 Opposite of `node.include(patterns)`.
+
+### node.grab( subdirectory )
+
+Grab all the files in the specified subdirectory. For example, if `src/assets` were a directory with an `images` subdirectory, you could do this:
+
+```js
+assets = gobble( 'src/assets' );
+images = assets.grab( 'images' );
+```
+
+`images` would now contain the contents of `src/assets/images`.
+
+### node.moveTo( subfolder )
+
+The opposite of `node.grab()`:
+
+```js
+pub = gobble([ images, fonts, otherStuff ]).moveTo( 'public' );
+```
