@@ -19,4 +19,14 @@ These error codes can be used by external modules, such as gobble-cli, but are s
       </ul>
     </td>
   </tr>
+
+  <tr>
+    <td>PLUGIN_NOT_FOUND</td>
+    <td>A plugin referenced by a string (e.g. <code>node.transform('foo')<code>) could not be loaded</td>
+    <td>
+      <ul>
+        <li><code>plugin</code> - the name of the plugin (without <code>gobble-</code> prefix)</li>
+      </ul>
+    </td>
+  </tr>
 </table>
