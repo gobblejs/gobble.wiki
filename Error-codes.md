@@ -11,6 +11,9 @@ These error codes can be used by external modules, such as gobble-cli, but are s
       <ul>
         <li><code>id</code> - the ID of the node</li>
         <li><code>original</code> - the original error</li>
+        <li><code>filename</code> - the file that caused the error, if known</li>
+        <li><code>line</code> - the line containing the error, if known</li>
+        <li><code>column</code> - the column where the error begins, if known</li>
       </ul>
     </td>
   </tr>
