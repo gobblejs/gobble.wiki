@@ -1,0 +1,17 @@
+This page exists to document the various errors that gobble emits if it encounters problems. When gobble creates an error, it inherits from `GobbleError` (defined [here](https://github.com/gobblejs/gobble/blob/master/lib/utils/GobbleError.js)) - these errors have a `code` property which is one of those listed below, and a `name` property which is `'GobbleError'`.
+
+These error codes can be used by external modules, such as gobble-cli, but are subject to change.
+
+<table>
+  <tr><th>code</th><th>description</th><th>additional properties</tr>
+  <tr>
+    <td>TRANSFORMATION_FAILED</td>
+    <td>An error occurred while executing a transformation</td>
+    <td>
+      <ul>
+        <li>`id` - the ID of the node</li>
+        <li>`original` - the original error</li>
+      </ul>
+    </td>
+  </tr>
+</table>
