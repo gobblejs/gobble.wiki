@@ -2,6 +2,8 @@ This page exists to document the various errors that gobble emits if it encounte
 
 These error codes can be used by external modules, such as gobble-cli, but are subject to change.
 
+*page is under construction...*
+
 <table>
   <tr><th>code</th><th>description</th><th>additional properties</tr>
   <tr>
