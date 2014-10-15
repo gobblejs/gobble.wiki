@@ -9,8 +9,8 @@ These error codes can be used by external modules, such as gobble-cli, but are s
     <td>An error occurred while executing a transformation</td>
     <td>
       <ul>
-        <li>`id` - the ID of the node</li>
-        <li>`original` - the original error</li>
+        <li><code>id</code> - the ID of the node</li>
+        <li><code>original</code> - the original error</li>
       </ul>
     </td>
   </tr>
