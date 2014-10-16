@@ -17,7 +17,7 @@ Directory transformers are those which take a set of files and produce one or mo
 The function's signature is as illustrated here:
 
 ```js
-function myplugin ( inputdir, outputdir, options, callback, errback ) {
+function myplugin ( inputdir, outputdir, options, callback ) {
   /*
     - `inputdir` is the path to a directory containing the
       output from the input node (which is `sourceNode`
@@ -32,11 +32,8 @@ function myplugin ( inputdir, outputdir, options, callback, errback ) {
       will be created as `{}`), so you can modify it safely
 
     - `callback` must be called once the files have been
-      written
-   
-    - `errback` must be called, preferably with an error
-      object or a string describing the error, if something
-      goes wrong. This will abort the build.
+      written. If something goes wrong, call it with an
+      error object
   */
 }
 ```
@@ -54,8 +51,6 @@ var myplugin = function (...) {...}
 ```
 
 ...because the latter is an anonymous (rather than named) function.
-
-*Note: this API is not yet set in stone. In particular, there's an [open question as to whether it makes sense to have both `callback` and `errback`](https://github.com/gobblejs/gobble/issues/5)*
 
 
 ## File transformers
