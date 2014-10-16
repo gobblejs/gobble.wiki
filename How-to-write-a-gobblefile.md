@@ -76,7 +76,7 @@ module.exports = gobble( 'src/styles' ).transform( compileSass, {
   dest: 'main.css'
 });
 
-function compileSass ( inputdir, outputdir, options, callback, errback ) {
+function compileSass ( inputdir, outputdir, options, callback ) {
   // code goes here!
 }
 ```
@@ -88,7 +88,7 @@ We've also got a `compileSass` function. That function's job is to take the cont
 The heavy lifting is going to be done by [node-sass](https://github.com/sass/node-sass). Install it (`npm install node-sass`), then we can write our `compileSass` function:
 
 ```js
-function compileSass ( inputdir, outputdir, options, callback, errback ) {
+function compileSass ( inputdir, outputdir, options, callback ) {
   var sass = require( 'node-sass' ),
       fs = require( 'fs' ),
       path = require( 'path' );
@@ -101,14 +101,11 @@ function compileSass ( inputdir, outputdir, options, callback, errback ) {
     success: function ( css ) {
       // ...we write it to '{outputdir}/main.css'
       var dest = path.join( outputdir, options.dest );
-      fs.writeFile( dest, css, function ( err ) {
-        if ( err ) return errback( err );
-        callback();
-      });
+      fs.writeFile( dest, css, callback );
     },
 
     // if node-sass can't compile the SASS, tell Gobble
-    error: errback
+    error: callback
   });
 }
 ```
