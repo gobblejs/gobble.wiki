@@ -12,6 +12,8 @@ Returns a tree that is the result of applying `transformer` to `node1`. See [[Wr
 
 ### node.inspect( 'tmp/some-dir'[, options] )
 
+*This feature is temporarily absent as of 0.6.3... returning shortly!*
+
 Sometimes it's useful, for debugging purposes, to dump part of your build to disk in order to inspect it. This method will continuously write the contents of `node` to `'tmp-some-dir'` whenever they change, as long as Gobble is running. It returns `this`, so it doesn't affect the build in any way - it's just a convenient way to see what's going on.
 
 If you pass `{ clean: true }` as the second argument, the target folder will be emptied, otherwise existing files will be left alone.
