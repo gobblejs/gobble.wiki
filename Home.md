@@ -6,6 +6,8 @@ If you're new to Gobble, here's what you need to know:
 * You'll need to install [gobble-cli](https://github.com/gobblejs/gobble-cli) - `npm install -g gobble-cli`
 * Your project should have a 'build definition' file called `gobblefile.js`. See [[How to write a gobblefile]] to get started.
 
+To find plugins, search npm: https://www.npmjs.org/search?q=gobble.
+
 If you're experiencing problems, check the [[Troubleshooting]] page or [raise an issue](https://github.com/gobblejs/gobble/issues). Once you've got to grips with Gobble, see these pages for advanced users:
 
 * [[API reference]]
