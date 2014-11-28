@@ -17,7 +17,7 @@ Directory transformers are those which take a set of files and produce one or mo
 The function's signature is as illustrated here:
 
 ```js
-function myplugin ( inputdir, outputdir, options, callback ) {
+function myplugin ( inputdir, outputdir, options[, callback] ) {
   /*
     - `inputdir` is the path to a directory containing the
       output from the input node (which is `sourceNode`
@@ -33,7 +33,8 @@ function myplugin ( inputdir, outputdir, options, callback ) {
 
     - `callback` must be called once the files have been
       written. If something goes wrong, call it with an
-      error object
+      error object. You can, if you prefer, return a Promise
+      rather than using a callback
   */
 }
 ```
