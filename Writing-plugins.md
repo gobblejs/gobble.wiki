@@ -94,6 +94,30 @@ if ( gobble.env() === 'production' ) {
 }
 ```
 
+## Sourcemaps and file transformers
+
+With **directory** transformers, sourcemaps are easy - just write the`.map` file to `outputdir` and you're good to go.
+
+With **file** transformers, you're not interacting with the filesystem, so there's no chance to write a `.map` file. Instead, return an *object* from the transformer, with `code` and `map` properties, rather than a string. The [gobble-coffee](https://github.com/gobblejs/gobble-coffee/) plugin is an example:
+
+```js
+function coffee ( code, options ) {
+  var compiled;
+
+  options.sourceMap = true;
+  compiled = require( 'coffee-script' ).compile( code, options );
+
+  return {
+    code: compiled.js,
+    map: compiled.v3SourceMap
+  };
+}
+```
+
+The `map` property should be an object that meets the [sourcemap spec](https://docs.google.com/document/d/1U1RGAehQwRypUTovF1KRlpiOFze0b-_2gc6fAH0KY0k/edit), or a JSON representation thereof.
+
+The `file`, `sources` and `sourcesContent` properties of the sourcemap will be filled in by Gobble.
+
 ## Publishing plugins
 
 If you create a plugin that you think others would benefit from, please publish it to npm!
