@@ -25,7 +25,7 @@ There are a handful of built-in transforms:
 
 ### node.include( patterns )
 
-Filters out any files that don't match `patterns`. `patterns` can be a [minimatch](https://github.com/isaacs/minimatch) string, or an array of them.
+Filters the input node to only include files that match `patterns`. `patterns` can be a [minimatch](https://github.com/isaacs/minimatch) string, or an array of them.
 
 ### node.exclude( patterns )
 
