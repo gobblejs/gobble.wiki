@@ -10,13 +10,17 @@ Returns the result of merging the input nodes. Later files overwrite earlier one
 
 Returns a tree that is the result of applying `transformer` to `node1`. See [[Writing plugins]] for more information.
 
-### node.inspect( 'tmp/some-dir'[, options] )
+### node2 = node1.transformIf( condition, transformer, options )
 
-*This feature is temporarily absent as of 0.6.3... returning shortly!*
+If `condition` is met, is the equivalent of `node.transform()`, otherwise returns `node1`. Useful for only enabling certain transformations (e.g. minifying) in production.
 
-Sometimes it's useful, for debugging purposes, to dump part of your build to disk in order to inspect it. This method will continuously write the contents of `node` to `'tmp/some-dir'` whenever they change, as long as Gobble is running. It returns `this`, so it doesn't affect the build in any way - it's just a convenient way to see what's going on.
+### node2 = node1.observe( observer, options )
 
-If you pass `{ clean: true }` as the second argument, the target folder will be emptied, otherwise existing files will be left alone.
+Similar to `.transform()`, except that the `observer` function receives only an `inputdir`, not an `outputdir`, and should not affect the build itself. Useful for linting, running tests and so on.
+
+### node2 = node1.observeIf( condition, observer, options );
+
+As per `.transformIf()`, allows you to run an observer only if `condition` is met, otherwise it will be skipped.
 
 
 ## Built-in transforms
