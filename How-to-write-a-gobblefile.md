@@ -58,6 +58,10 @@ If you run the `gobble` command in your terminal (you must have [gobble-cli](htt
 
 ![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/howto-step1.png)
 
+Gobble is just taking the files from `src/root` and exposing them in localhost:4567, like:
+
+![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/howto-graph1.png)
+
 In a browser, you should see some unstyled markup - if you check your browser's console, you'll see that it has tried and failed to load `main.css`. Let's fix that.
 
 
@@ -110,7 +114,9 @@ function compileSass ( inputdir, outputdir, options, callback ) {
 }
 ```
 
-Try running `gobble` now - in your browser, you'll see a directory view with a lone `main.css` file.
+Try running `gobble` now - in your browser, you'll see a directory view with a lone `main.css` file - that's the result of the transform node.
+
+![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/howto-graph2.png)
 
 ![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/howto-step2.png)
 
@@ -157,6 +163,10 @@ module.exports = gobble([
 ]);
 ```
 
+The merge node will join the files from the previous nodes, like so:
+
+![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/howto-graph3.png)
+
 Run `gobble` now (if you're not already running it, that is - Gobble will monitor your gobblefile, and restart the build automatically when it changes). In your browser, you should see the styles being applied.
 
 ![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/howto-step3.png)
@@ -197,5 +207,9 @@ module.exports = gobble([
   gobble( 'src/js' ).transform( 'es6-transpiler' )
 ]);
 ```
+
+Now the SCSS files are transformed in a specific way, the Javascript files in another way, and the static files just copied:
+
+![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/howto-graph4.png)
 
 In your browser, click on the turkey. It should gobble!
