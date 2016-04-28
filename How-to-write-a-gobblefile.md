@@ -197,9 +197,24 @@ var javascripts = gobble( 'src/js' ).transform( 'es6-transpiler' )
 module.exports = gobble([ statics, stylesheets, javascripts ]);
 ```
 
+## Static builds
+
+By default, Gobble will watch for changes in the files from the source nodes, run the transformations, and serve the resulting node at http://localhost:4567. In order to make a static build, run `gobble build [destination]` instead, like:
+
+```
+gobble build dist/
+```
+
+This way, gobble will *not* watch for changes in the source files, run the transforms just once, and write the result to `dist/`:
+
+![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/howto-graph5.png)
+
+It's also a good idea to use [NPM scripts](https://docs.npmjs.com/misc/scripts) in your `package.json` file to run gobble whenever you need a static build.
+
+
 ## Further reading
 
-By default, Gobble will watch for changes in the files from the source nodes, run the transformations, and serve the resulting node at http://localhost:4567. In order to make a static build, run `gobble build [destination]`, check [the documentation for `gobble-cli`](https://github.com/gobblejs/gobble-cli).
+Check [the documentation for `gobble-cli`](https://github.com/gobblejs/gobble-cli).
 
 Search for [gobble plugins in the NPM registry](https://www.npmjs.com/search?q=gobble).
 
