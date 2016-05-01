@@ -31,9 +31,13 @@ There are a handful of built-in transforms:
 
 Filters the input node to only include files that match `patterns`. `patterns` can be a [minimatch](https://github.com/isaacs/minimatch) string, or an array of them.
 
+![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/builtin-include.png)
+
 ### node.exclude( patterns )
 
 Opposite of `node.include(patterns)`.
+
+![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/builtin-exclude.png)
 
 ### node.grab( subdirectory )
 
@@ -46,6 +50,8 @@ images = assets.grab( 'images' );
 
 `images` would now contain the contents of `src/assets/images`.
 
+![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/builtin-grab.png)
+
 ### node.moveTo( subfolder )
 
 The opposite of `node.grab()`:
@@ -53,6 +59,8 @@ The opposite of `node.grab()`:
 ```js
 pub = gobble([ images, fonts, otherStuff ]).moveTo( 'public' );
 ```
+
+![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/builtin-moveTo.png)
 
 
 ## Serving and building programmatically
