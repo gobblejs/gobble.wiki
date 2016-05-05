@@ -147,7 +147,7 @@ Run `gobble` now (if you're not already running it, that is - Gobble will monito
 ![](https://github.com/gobblejs/gobble/blob/master/wiki-resources/howto-step3.png)
 
 
-## A second transdorm
+## A second transform
 
 Our `src/js` folder contains some JavaScript that makes the turkey logo interactive. It uses [arrow functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions), which are a really convenient syntax for declaring anonymous functions. A lot of browsers don't support them yet (they're a feature of ES6, the next version of JavaScript), so we need to 'transpile' our code to ES5 before serving it to a browser. There are [a few different transpilers](https://github.com/addyosmani/es6-tools#transpilers); we'll be using [es6-transpiler](https://github.com/termi/es6-transpiler) with [gobble-es6-transpiler](https://github.com/gobblejs/gobble-es6-transpiler):
 
